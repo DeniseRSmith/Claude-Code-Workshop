@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code Workshop Mind Map | Denise R. Smith</title>
+<meta name="description" content="Interactive mind map of key takeaways from the invite-only Claude Code Workshop led by Tenex in partnership with Anthropic, by Denise R. Smith.">
+<meta property="og:title" content="What I took away from the Claude Code Workshop">
+<meta property="og:description" content="An interactive mind map of Claude tools, agent workflows, and what they mean for marketing strategy and execution.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://denisersmith.github.io/Claude-Code-Workshop/">
+<meta property="og:image" content="https://denisersmith.github.io/Claude-Code-Workshop/preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Denise R. Smith">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, professional takeaway map from a learning event, for a LinkedIn audience
+   IDEA: a printed mind map pinned to a studio wall, one hub with branches you can open and fold
+   PICTURE: the map itself, full width, with a mint field holding the headline and the core model
+   COLOUR and TYPE: black and white plus one mint field; Space Grotesk 700 for names, Inter for text
+   LAYOUT: headline band, the map, a detail card that follows the selected topic; outline list on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e0d);--ink:light-dark(#111111,#f1f3f1);--mute:light-dark(#5b5f5c,#a8aea9);--line:light-dark(#d5d9d6,#343834);--mint:#b8f5d0;--mintInk:light-dark(#0f2a1b,#b8f5d0);--card:light-dark(#ffffff,#151715);--hub:light-dark(#111111,#b8f5d0);--hubInk:light-dark(#ffffff,#0d0e0d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.top{background:light-dark(var(--mint),#10251a);color:light-dark(#0f2a1b,#e6fbef)}
+.wrap{max-width:1240px;margin:0 auto}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;text-wrap:balance;font-weight:700}
+.by{margin:14px 0 0;font-size:16px}
+.by b{font-weight:600}
+.model{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:12px 14px;background:light-dark(rgba(255,255,255,.6),rgba(184,245,208,.08));border-radius:10px}
+.step h3{font-size:17px}
+.step p{grid-column:2;margin:0;font-size:14px;line-height:1.45}
+.step span{grid-row:span 2;font:700 22px/1 "Space Grotesk",sans-serif;align-self:start;padding-top:1px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.bar p{margin:0;color:var(--mute);font-size:14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+button:focus-visible,.node:focus-visible{outline:3px solid #2fbf71;outline-offset:3px}
+.mapbox{position:relative}
+svg#map{width:100%;height:auto;display:block}
+.node{cursor:pointer}
+.node text{font-family:Inter,sans-serif;pointer-events:none}
+.n-hub rect{fill:var(--hub)}.n-hub text{fill:var(--hubInk);font:700 17px "Space Grotesk",sans-serif}
+.n-br rect{fill:var(--mint);stroke:#7fdca6;stroke-width:1}.n-br text{fill:#0f2a1b;font:700 15px "Space Grotesk",sans-serif}
+.n-lf rect{fill:var(--card);stroke:var(--line);stroke-width:1.2}.n-lf text{fill:var(--ink);font-size:13.5px;font-weight:500}
+.node:hover rect{stroke:var(--ink);stroke-width:1.6}
+.sel rect{stroke:var(--ink)!important;stroke-width:2.4!important}
+.n-br .chev{fill:#0f2a1b;font-size:13px}
+path.link{fill:none;stroke:var(--line);stroke-width:1.6}
+path.link.hot{stroke:#2fbf71;stroke-width:2.2}
+.detail{position:sticky;bottom:12px;margin:18px auto 0;max-width:640px;background:var(--card);border:1.5px solid var(--ink);border-radius:14px;padding:16px 20px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.detail small{display:block;color:var(--mute);font-size:13px;margin-bottom:2px}
+.detail h2{font-size:20px;line-height:1.15}
+.detail p{margin:6px 0 0}
+.outline{display:none}
+.outline details{border-top:1.5px solid var(--line);padding:4px 0}
+.outline summary{min-height:48px;display:flex;align-items:center;gap:10px;font:700 18px "Space Grotesk",sans-serif;cursor:pointer;list-style:none}
+.outline summary::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--mint);flex:none}
+.outline dl{margin:0 0 12px}
+.outline dt{font-weight:600;margin-top:10px}
+.outline dd{margin:2px 0 0;color:var(--mute);font-size:15px}
+footer{color:var(--mute);font-size:13px;border-top:1.5px solid var(--line)}
+@media(max-width:820px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.mapbox,.bar,.detail{display:none}.outline{display:block}}
+@media(prefers-reduced-motion:no-preference){.node rect,path.link{transition:stroke .2s,stroke-width .2s}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <h1>What I took away from the Claude Code Workshop</h1>
+      <p class="by"><b>Denise R. Smith</b> &middot; Invite-only workshop led by Tenex in partnership with Anthropic &middot; December 2, 2026</p>
+    </div>
+    <div class="model" aria-label="Core operating model">
+      <div class="step"><span>1</span><h3>Plan high</h3><p>The most capable model shapes strategy, maps dependencies, and defines success first.</p></div>
+      <div class="step"><span>2</span><h3>Build lower</h3><p>A faster, lower-cost model executes the approved plan.</p></div>
+      <div class="step"><span>3</span><h3>Validate independently</h3><p>A fresh agent with no stake in the work checks it.</p></div>
+    </div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <div class="bar">
+      <p>Click a green branch to open or fold it. Click any topic to read what it means.</p>
+      <div class="btns"><button id="openAll" type="button">Open all</button><button id="foldAll" type="button">Fold all</button></div>
+    </div>
+    <div class="mapbox"><svg id="map" role="img" aria-label="Mind map of Claude tools and workshop takeaways"></svg></div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+    <div class="outline" id="outline"></div>
+  </div>
+</main>
+<footer class="band"><div class="wrap"><p style="margin:0 0 8px"><a href="https://denisersmith.github.io/Resume/" style="color:var(--ink);font-weight:600">View my interactive resume</a> &middot; <a href="https://www.linkedin.com/in/desmith953/" style="color:var(--ink);font-weight:600">Connect on LinkedIn</a></p>Summary of key concepts presented at the session. Several features were presented as beta or rolling out.</div></footer>
+
+<script>
+{
+const hub={t:"Claude Code Workshop",d:"An invite-only session led by Tenex in partnership with Anthropic on how to plan, build, and validate work with AI agents. Each branch is a group of tools, practices, or takeaways."};
+const B=[
+ {t:"The Operating Model",d:"A three-phase way of working that balances quality, cost, and speed.",c:[
+  ["Plan high","Use Opus or Fable to unpack the request, surface assumptions, map what changes, and define how success will be checked."],
+  ["Build lower","Hand the approved plan to Sonnet or Haiku. A strong plan is what lets a lower-cost model deliver quality work."],
+  ["Validate independently","Open a new agent with fresh context and a stronger model to review the work, so it does not inherit the builder's bias."]]},
+ {t:"Workspaces",d:"Where the work happens and how it is organized.",c:[
+  ["Claude Desktop app","One workspace for chat, coding agents, live previews, artifacts, and settings."],
+  ["Chat and Code modes","Chat for questions and writing; Claude Code for agent work across files, commands, and tools."],
+  ["Projects","Shared context, artifacts, and instructions so every new agent starts already briefed."],
+  ["Artifacts","Standalone visual outputs, like a page that explains a complex system at a glance."],
+  ["Local and cloud","Local for control and security; cloud for long tasks that keep running when your computer is off."],
+  ["Parallel agents","Run several focused agents at once, each with one job, instead of one cluttered chat."]]},
+ {t:"Context and Memory",d:"Give agents what they need and nothing more. Too much context drives errors, slowdowns, and weaker output.",c:[
+  ["Context window","The limited working memory an agent holds at one time."],
+  ["CLAUDE.md files","Instruction files at personal, team, and folder level that load only where they apply."],
+  ["/init","Creates or updates a project instruction file from the codebase."],
+  ["/context","Shows how full the working memory is and what is filling it."],
+  ["/compact","Summarizes earlier conversation to free space, with an optional focus."],
+  ["Instructions and memory","Personal preferences and remembered context applied to every session."]]},
+ {t:"Planning and Models",d:"Match intelligence and effort to the task, its risk, and its budget.",c:[
+  ["Plan mode","Claude researches and writes a reviewable plan, including validation, before anything is built."],
+  ["Model lineup","Fable and Opus for hard thinking, Sonnet as the daily driver, Haiku for routine, repeatable tasks."],
+  ["Effort levels","How thoroughly a model works and checks itself, separate from how smart it is."],
+  ["Ultra Code","A large team of subagents sent in parallel for the toughest problems, at higher cost."],
+  ["/goal","Delegate an outcome and let the agent pursue it with fewer interruptions."],
+  ["Model routing","Assign models by risk: stronger models wherever errors are costly."]]},
+ {t:"Extending Claude",d:"Four building blocks for what Claude can reach, repeat, split up, and must always obey.",c:[
+  ["MCP connectors","A universal port linking Claude to tools like Google Drive, Notion, Gmail, and Zapier."],
+  ["MCP vs. API","APIs for high-volume identical tasks; MCP where AI judgment adds value."],
+  ["Skills","Reusable playbooks for repeatable work, loaded only when relevant or called by name."],
+  ["Subagents","Focused helpers with fresh context that investigate in parallel and report back."],
+  ["Hooks","Rules written as code that always run and can block a step until conditions are met."]]},
+ {t:"Validation",d:"Building is fast now. Proving the work is right is where the effort goes.",c:[
+  ["Human testing","Hands-on checks where judgment and experience matter most."],
+  ["Automated tests","Repeatable checks that catch regressions every time."],
+  ["AI code review","A review pass over exactly what changed."],
+  ["Independent reviewer","At least one review in a separate agent, because no one should grade their own work."]]},
+ {t:"Governance and Safety",d:"Agents run as independently as possible inside clear guardrails.",c:[
+  ["Permission modes","Manual, Accept Edits, Auto, and Plan set how much an agent may do before asking."],
+  ["Connector permissions","Read freely; require approval to write, delete, or share."],
+  ["Security scans","Inspect unfamiliar code, skills, or connectors in isolation before installing."],
+  ["Staged autonomy","Unlock independence one verified gate at a time, from plan approval to automated releases."]]},
+ {t:"Always-On Agents",d:"Agents that anticipate needs and keep working in the cloud.",c:[
+  ["Claude Duet","A proactive assistant that spots needs, like a scheduling conflict, and offers to handle them."],
+  ["Managed Agents","Event-driven workflows on Anthropic's cloud, such as triaging and drafting replies to new email."],
+  ["Cloud execution","Long-running work that continues when your machine is off."],
+  ["Spend controls","Budgets and visibility across agents and models."]]},
+ {t:"What It Means for Marketing",d:"AI is an operating model for planning, building, and proving marketing work, far beyond campaign QA.",c:[
+  ["Strategy","Agents that research, pressure-test assumptions, and ask the right questions before a brief is final."],
+  ["Tactics","Reusable skills that turn segmentation, reporting, and journey builds into a single command."],
+  ["Execution","Connected tools with guardrails: agents read freely but ask before they send, share, or delete."],
+  ["Governance","Rules that always run, and autonomy earned in stages as trust is proven."]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const open=B.map(()=>true);
+let sel={b:-1,l:-1};
+const svg=document.getElementById('map'),det=document.getElementById('detail');
+const W=1240,BW=200,LW=214,BH=44,LH=34,LG=8,GAP=22,HW=200,HH=76;
+const side=i=>i<4?1:-1;
+
+function wrap(t,max){const w=t.split(' '),out=[];let cur='';for(const x of w){if((cur+' '+x).trim().length>max&&cur){out.push(cur);cur=x}else cur=(cur+' '+x).trim()}out.push(cur);return out}
+function label(t,x,y,max,lh){const ls=wrap(t,max);const y0=y-(ls.length-1)*lh/2;return ls.map((l,i)=>`<text x="${x}" y="${y0+i*lh}" text-anchor="middle" dominant-baseline="central">${esc(l)}</text>`).join('')}
+
+function draw(){
+  const cx=W/2,sides={1:[],"-1":[]};
+  B.forEach((b,i)=>sides[side(i)].push(i));
+  const blockH=i=>open[i]?Math.max(BH,B[i].c.length*(LH+LG)-LG):BH;
+  const tot=s=>sides[s].reduce((a,i)=>a+blockH(i),0)+GAP*(sides[s].length-1);
+  const H=Math.max(tot(1),tot(-1),HH)+40,cy=H/2;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  let links='',nodes='';
+  const bx=s=>cx+s*(HW/2+52+BW/2), lx=s=>cx+s*(HW/2+52+BW+44+LW/2);
+  for(const s of [1,-1]){
+    let y=cy-tot(s)/2;
+    for(const i of sides[s]){
+      const h=blockH(i),by=y+h/2,x=bx(s),hot=sel.b===i;
+      const sx=cx+s*HW/2,ex=x-s*BW/2;
+      links+=`<path class="link${hot?' hot':''}" d="M${sx},${cy} C${(sx+ex)/2},${cy} ${(sx+ex)/2},${by} ${ex},${by}"/>`;
+      nodes+=`<g class="node n-br${hot&&sel.l<0?' sel':''}" tabindex="0" role="button" aria-expanded="${open[i]}" data-b="${i}" data-l="-1"><rect x="${x-BW/2}" y="${by-BH/2}" width="${BW}" height="${BH}" rx="22"/>${label(B[i].t,x-8,by,20,17)}<text class="chev" x="${x+BW/2-16}" y="${by}" text-anchor="middle" dominant-baseline="central">${open[i]?'−':'+'}</text></g>`;
+      if(open[i]){
+        const n=B[i].c.length;let ly=by-(n*(LH+LG)-LG)/2+LH/2;
+        B[i].c.forEach((c,j)=>{
+          const X=lx(s),hl=hot&&sel.l===j,a=x+s*BW/2,b=X-s*LW/2;
+          links+=`<path class="link${hl?' hot':''}" d="M${a},${by} C${(a+b)/2},${by} ${(a+b)/2},${ly} ${b},${ly}"/>`;
+          nodes+=`<g class="node n-lf${hl?' sel':''}" tabindex="0" role="button" data-b="${i}" data-l="${j}"><rect x="${X-LW/2}" y="${ly-LH/2}" width="${LW}" height="${LH}" rx="8"/>${label(c[0],X,ly,30,15)}</g>`;
+          ly+=LH+LG;
+        });
+      }
+      y+=h+GAP;
+    }
+  }
+  nodes+=`<g class="node n-hub${sel.b<0?' sel':''}" tabindex="0" role="button" data-b="-1" data-l="-1"><rect x="${cx-HW/2}" y="${cy-HH/2}" width="${HW}" height="${HH}" rx="16"/>${label(hub.t,cx,cy,16,21)}</g>`;
+  svg.innerHTML=links+nodes;
+  showDetail();
+}
+function showDetail(){
+  let k,t,d;
+  if(sel.b<0){k="Start here";t=hub.t;d=hub.d}
+  else if(sel.l<0){k="Branch";t=B[sel.b].t;d=B[sel.b].d}
+  else{k=B[sel.b].t;t=B[sel.b].c[sel.l][0];d=B[sel.b].c[sel.l][1]}
+  det.innerHTML=`<small>${esc(k)}</small><h2>${esc(t)}</h2><p>${esc(d)}</p>`;
+}
+function act(g){
+  const b=+g.dataset.b,l=+g.dataset.l;
+  if(b>=0&&l<0&&sel.b===b&&sel.l<0)open[b]=!open[b];
+  else if(b>=0&&l<0&&!open[b])open[b]=true;
+  sel={b,l};draw();
+  const f=svg.querySelector(`[data-b="${b}"][data-l="${l}"]`);if(f)f.focus({preventScroll:true});
+}
+svg.addEventListener('click',e=>{const g=e.target.closest('.node');if(g)act(g)});
+svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.node');if(g){e.preventDefault();act(g)}}});
+document.getElementById('openAll').onclick=()=>{open.fill(true);draw()};
+document.getElementById('foldAll').onclick=()=>{open.fill(false);sel={b:-1,l:-1};draw()};
+document.getElementById('outline').innerHTML=`<p style="margin:0 0 12px;color:var(--mute);font-size:14px">Tap a branch to open it.</p>`+B.map((b,i)=>`<details${i===0?' open':''}><summary>${esc(b.t)}</summary><p style="margin:0 0 6px">${esc(b.d)}</p><dl>${b.c.map(c=>`<dt>${esc(c[0])}</dt><dd>${esc(c[1])}</dd>`).join('')}</dl></details>`).join('');
+draw();
+}
+</script>
+</body>
+</html>
